@@ -78,6 +78,8 @@ def self_capture_wrapper(func):
         if not getattr(inner, "debug_analytics_initialized", False):
             from posthog.utils import initialize_self_capture_api_token
 
+import utils.transport
+import utils.session
             await initialize_self_capture_api_token()
             # Set a flag to indicate that the analytics key has been set, so we don't run the code on every request.
             inner.debug_analytics_initialized = True  # type: ignore
